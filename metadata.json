@@ -1,0 +1,6 @@
+{
+  "name": "Fraud Shield",
+  "description": "AI-powered scam detector and live call helper that spots fake police, KYC, courier, job, and cloned-voice scams before any money or data is lost.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

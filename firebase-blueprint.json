@@ -1,0 +1,261 @@
+{
+  "entities": {
+    "AdminEntry": {
+      "title": "Admin Entry",
+      "description": "Explicit admin allowlist record keyed by Firebase UID.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "email": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 120
+        },
+        "label": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80
+        },
+        "addedByUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "email", "label", "addedByUid", "createdAt"]
+    },
+    "UserAccount": {
+      "title": "Logged-In User Account",
+      "description": "Directory record of every user who has signed in via Google or Phone OTP.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "authMethod": {
+          "type": "string",
+          "enum": ["google", "phone"]
+        },
+        "email": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "phoneNumber": {
+          "type": "string",
+          "maxLength": 32
+        },
+        "loginCount": {
+          "type": "integer"
+        },
+        "firstLoginAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "lastLoginAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "displayName", "authMethod", "loginCount", "firstLoginAt", "lastLoginAt"]
+    },
+    "LoginEvent": {
+      "title": "Login Event",
+      "description": "Immutable sign-in audit entry recording each authenticated session.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "authMethod": {
+          "type": "string",
+          "enum": ["google", "phone"]
+        },
+        "contactHandle": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 120
+        },
+        "userAgent": {
+          "type": "string",
+          "maxLength": 240
+        },
+        "loggedInAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "displayName", "authMethod", "contactHandle", "loggedInAt"]
+    },
+    "UserPrivateProfile": {
+      "title": "User Private Profile",
+      "description": "Private contact profile for a signed-in Fraud Shield user.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "email": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "phoneNumber": {
+          "type": "string",
+          "maxLength": 32
+        },
+        "preferredCity": {
+          "type": "string",
+          "maxLength": 60
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "displayName", "updatedAt"]
+    },
+    "Complaint": {
+      "title": "Fraud Complaint",
+      "description": "A formal scam or cyber fraud complaint lodged by an authenticated user.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "authMethod": {
+          "type": "string",
+          "enum": ["google", "phone"]
+        },
+        "reporterName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80
+        },
+        "contactHandle": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 120
+        },
+        "scamCategory": {
+          "type": "string",
+          "enum": [
+            "Digital Arrest",
+            "Fake Police / CBI",
+            "KYC & Bank Scam",
+            "TRAI / SIM Block",
+            "Courier & Parcel",
+            "Job & Investment",
+            "Cloned Relative Voice",
+            "Fake Website / APK",
+            "Urgency & Pressure"
+          ]
+        },
+        "channel": {
+          "type": "string",
+          "enum": ["Phone Call", "WhatsApp", "SMS", "Video Call", "Website / Ad", "Email"]
+        },
+        "incidentCity": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 60
+        },
+        "scammerIdentifier": {
+          "type": "string",
+          "maxLength": 160
+        },
+        "amountLostInr": {
+          "type": "number"
+        },
+        "description": {
+          "type": "string",
+          "minLength": 15,
+          "maxLength": 1500
+        },
+        "status": {
+          "type": "string",
+          "enum": ["submitted", "under_review", "resolved"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "ownerId",
+        "authMethod",
+        "reporterName",
+        "contactHandle",
+        "scamCategory",
+        "channel",
+        "incidentCity",
+        "amountLostInr",
+        "description",
+        "status",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/admins/{userId}": {
+      "schema": { "$ref": "#/entities/AdminEntry" },
+      "description": "Explicit admin allowlist managed by existing or bootstrapped admins."
+    },
+    "/userAccounts/{userId}": {
+      "schema": { "$ref": "#/entities/UserAccount" },
+      "description": "Directory of logged-in users (owner read/write, admin list/read)."
+    },
+    "/loginEvents/{eventId}": {
+      "schema": { "$ref": "#/entities/LoginEvent" },
+      "description": "Immutable sign-in audit trail (owner create/read, admin list/read)."
+    },
+    "/users/{userId}/private/profile": {
+      "schema": { "$ref": "#/entities/UserPrivateProfile" },
+      "description": "Strictly owner-only private user profile storing verified email or phone handle."
+    },
+    "/complaints/{complaintId}": {
+      "schema": { "$ref": "#/entities/Complaint" },
+      "description": "Authenticated user scam complaints, scoped to ownerId and readable/manageable by admins."
+    }
+  }
+}
